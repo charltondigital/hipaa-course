@@ -48,3 +48,46 @@ academy-reader [hidden]{display:none!important}
 .toc-number{font-size:.85em;color:#8b7862;font-variant-numeric:tabular-nums}
 .toc-arrow{margin-left:auto;color:#8b7862}
 .back-cover{display:inline-block;font: .85rem system-ui,sans-serif;margin-bottom:28px}
+
+/* HIPAA Across Borders: coordinated academy book design */
+:root{--academy-purple:#342052;--academy-accent:#6443a0;--academy-gold:#e9b83e;--academy-ink:#302a3b;--academy-line:#e6e0ee}
+html{font-family:Arial,Helvetica,sans-serif;background:#f7f6fa;color:var(--academy-ink)}
+body>header{background:linear-gradient(120deg,#342052,#5d3990);border-bottom:3px solid var(--academy-gold)}
+body>header .nav{padding-block:16px;align-items:center}
+body>header .nav nav a{color:#fff;text-decoration:none;font-weight:500}
+body>header .nav nav a:hover{text-decoration:underline}
+.academy-brand{display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0}
+.academy-brand img{display:block;width:190px;max-width:42vw;height:auto}
+.academy-brand span{color:#fff;font-size:9px;letter-spacing:.45em;margin:0}
+a{color:#6443a0}
+academy-reader{--paper:#fff;--ink:#302a3b}
+.reader-top{border-bottom:1px solid var(--academy-line);color:#665a74}
+.reader-top>span:nth-child(2){font-family:Arial,Helvetica,sans-serif;font-style:normal;font-weight:600;color:var(--academy-purple)}
+.reader-paper,.book-contents{background:#fff;color:var(--academy-ink);border:1px solid var(--academy-line);border-radius:8px;box-shadow:0 6px 25px #34205208}
+.reader-content.reading,.book-contents{font-family:Arial,Helvetica,sans-serif;line-height:1.75}
+.reader-content h1,.reader-content h2,.reader-content h3,.book-contents h1,.book-contents h2{font-family:Arial,Helvetica,sans-serif;color:var(--academy-purple);letter-spacing:-.035em}
+.chapter-opening h1{font-weight:750;font-size:clamp(2rem,5vw,2.9rem)}
+.chapter-number{font-style:normal;font-weight:600;color:#6b5b83;font-size:.85em}
+.chapter-opening .eyebrow,.imprint{color:var(--academy-accent);font-weight:700;letter-spacing:.16em}
+.chapter-ornament{color:#b58112;font-size:.75rem;gap:14px}
+.chapter-ornament:before,.chapter-ornament:after{background:var(--academy-gold);width:56px}
+.reader-content h2,.book-contents h2{border-top:1px solid var(--academy-line);padding-top:1.05em;margin-top:2em;position:relative;font-weight:700}
+.reader-content h2::before,.book-contents h2::before{content:"";position:absolute;top:-1px;left:0;width:38px;height:2px;background:var(--academy-gold)}
+.reader-content h3{font-weight:650;line-height:1.4}
+.reader-content blockquote{margin:1.6em 0;padding:.1em 1em;border-left:3px solid var(--academy-gold);background:#faf8fe;color:#493768}
+.reader-content details{background:#faf8fe;border:1px solid #e6dff2;border-radius:6px;padding:12px 16px}
+.reader-content summary{color:var(--academy-accent)}
+.reader-content table{border-collapse:collapse;background:#fff;line-height:1.6;font-family:Arial,Helvetica,sans-serif;font-size:.85em}
+.reader-content th{background:#eee9f7;color:var(--academy-purple);font-weight:700}
+.reader-content th,.reader-content td{border-bottom:1px solid var(--academy-line);padding:12px}
+.reader-content tbody tr:nth-child(even){background:#faf9fc}
+.reader-tools button{border-color:#ded5ed;color:var(--academy-purple)}
+.book-contents h1{font-weight:750}
+.book-contents li a{color:var(--academy-purple);border-color:var(--academy-line);font-size:clamp(1rem,2.7vw,1.2rem)}
+.toc-number,.toc-arrow{color:#786596}
+.book-entry{background:var(--academy-purple);color:#fff;padding:11px 19px;border:0;border-radius:5px}
+.book-entry:hover{background:var(--academy-accent)}
+.book-edition{color:#6b6177}
+body>footer{border-color:var(--academy-line)}
+@media(max-width:550px){body>header .nav nav{font-size:.78rem;gap:7px}.academy-brand img{width:145px}.academy-brand span{font-size:8px}.reader-content.reading{padding-inline:20px}}
+@media print{html{background:white}body>header,body>footer,.cover-actions{display:none}.reader-paper,.book-contents{box-shadow:none;border:0}}
