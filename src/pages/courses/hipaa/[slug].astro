@@ -4,16 +4,11 @@ import { lessons } from '../../../lib/lessons';
 export function getStaticPaths(){return lessons.map((lesson,i)=>({params:{slug:lesson.slug},props:{lesson,index:i}}));}
 const {lesson,index}=Astro.props;
 const Content=lesson.Content;
-const next=lessons[index+1];
-const previous=lessons[index-1];
+
 ---
 <Base title={lesson.title} description={lesson.description}>
 <academy-reader data-chapter={lesson.slug}>
-<div class="reader-top reader-book-top"><a href="/courses/hipaa/">☰ Contents</a><span>HIPAA Across Borders</span><span>Chapter {index+1} of {lessons.length}</span></div>
-<nav class="reader-side-nav" aria-label="Chapter navigation">
-<a class="reader-arrow reader-prev" data-direction="previous" href={previous?'/courses/hipaa/'+previous.slug+'/':'/courses/hipaa/'} aria-label={previous?'Previous chapter: '+previous.title:'Back to contents'} title={previous?previous.title:'Contents'}><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M20 2 L2 18 L20 34 Z" fill="currentColor"/></svg></a>
-<a class="reader-arrow reader-next" data-direction="next" href={next?'/courses/hipaa/'+next.slug+'/':'/courses/hipaa/about-the-author/'} aria-label={next?'Next chapter: '+next.title:'About the Author'} title={next?next.title:'About the Author'}><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M4 2 L22 18 L4 34 Z" fill="currentColor"/></svg></a>
-</nav>
+
 <div class="reader-tools" hidden>
 <div role="group" aria-label="Text size"><button type="button" data-size="-1" aria-label="Decrease text size">A−</button><button type="button" data-size="1" aria-label="Increase text size">A+</button></div>
 </div>
@@ -25,13 +20,13 @@ const previous=lessons[index-1];
 </article>
 </div>
 </div>
-<div class="reader-book-bottom"><a href="/courses/hipaa/">☰ Contents</a></div>
+
 </academy-reader>
 </Base>
 <script>
 class AcademyReader extends HTMLElement {
  connectedCallback(){
- document.addEventListener("keydown",this.handleNavigation);
+
 
  const tools=this.querySelector<HTMLElement>('.reader-tools')!;
  const get=()=>{try{return localStorage.getItem('academy:size')}catch{return null}};
@@ -41,32 +36,8 @@ class AcademyReader extends HTMLElement {
  tools.hidden=false;apply();
  buttons.forEach(b=>b.addEventListener('click',()=>{size=Math.max(0,Math.min(4,size+Number(b.dataset.size)));apply()}));
  }
- disconnectedCallback(){document.removeEventListener("keydown",this.handleNavigation);}
- handleNavigation=(event:KeyboardEvent)=>{
- if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.repeat)return;
- if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;
- const target=event.target;
- if(target instanceof Element&&target.closest("a,button,input,textarea,select,summary,details,[contenteditable],[role=button],[role=slider],table"))return;
- if(window.getSelection()?.toString())return;
- const link=this.querySelector<HTMLAnchorElement>(event.key==="ArrowLeft"?"[data-direction=previous]":"[data-direction=next]");
- if(link){event.preventDefault();window.location.assign(link.href);}
- };
+
 }
 if(!customElements.get('academy-reader'))customElements.define('academy-reader',AcademyReader);
 </script>
 
-<style>
-.reader-book-top{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
-.reader-book-top>span:last-child{text-align:right}
-.reader-book-top>a,.reader-book-bottom>a{text-decoration:none;font-weight:600;color:#6443a0}
-.reader-book-bottom{text-align:center;padding:24px 0;font-size:.9rem}
-.reader-side-nav{display:block}
-.reader-arrow{position:fixed;top:50%;transform:translateY(-50%);z-index:20;display:grid;place-items:center;width:48px;height:64px;border-radius:6px;color:#6443a0;text-decoration:none;background:#f7f6faeF;transition:background .15s,color .15s}
-.reader-arrow:hover,.reader-arrow:focus-visible{background:#eee9f7;color:#342052}
-.reader-arrow svg{width:20px;height:30px}
-.reader-prev{left:max(8px,calc((100vw - 1056px)/2))}
-.reader-next{right:max(8px,calc((100vw - 1056px)/2))}
-@media(min-width:701px) and (max-width:1090px){academy-reader{margin-inline:36px}}
-@media(max-width:700px){academy-reader{margin-inline:17px}.reader-arrow{width:34px;height:48px;background:#f7f6fa}.reader-arrow svg{width:14px;height:22px}.reader-prev{left:0}.reader-next{right:0}.reader-book-top{grid-template-columns:1fr 1fr}.reader-book-top>span:nth-child(2){display:none}.reader-book-top>span:last-child{white-space:nowrap}}
-@media print{.reader-side-nav,.reader-book-bottom{display:none}}
-</style>
