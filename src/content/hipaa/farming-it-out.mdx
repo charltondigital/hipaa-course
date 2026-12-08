@@ -1,0 +1,275 @@
+---
+title: Farming It Out
+order: 3
+description: "Identity verification, unauthorized job sharing and the chain of trust in healthcare outsourcing."
+---
+import TrustChain from '../../components/TrustChain.astro';
+
+## Who Is Really Behind the Screen?
+
+In January 2025, a manager at a Virginia health system joined a virtual meeting with a new remote hire. The employee had started a month earlier, processing lab requisitions. Something felt off. The manager wasn't sure the person on the call was the person the company had actually hired. The concern reached the privacy team, the employee's access was cut immediately, and an investigation began.
+
+Here is the unsettling part. When investigators reviewed the account's activity, it looked like ordinary work. The problem was something the available logs couldn't answer: who was actually typing?
+
+Lesson 2 was about people who looked where they shouldn't. This lesson is about a quieter risk. It's about who gets to sit in the chair at all, and about what happens when work gets passed along to people the practice never vetted. It covers two rules about access, three real cases reported in 2025, and the paperwork that keeps patient data protected as it moves from one pair of hands to the next.
+
+By the end of this lesson you will be able to:
+
+- Explain why HIPAA requires procedures to verify the identity of someone seeking access to electronic PHI.
+- Define unauthorized job sharing, and say why delegating patient work to someone without authorization violates privacy even when your intentions are good.
+- Describe the chain from practice to business associate to subcontractor, and the agreements required at each applicable link.
+- Apply the habits that keep you and your clients safe when you work remotely.
+
+## Two Rules About Who Gets In
+
+The HIPAA Security Rule doesn't just ask what a system protects. It also asks who is on the other end. Two requirements matter most for a remote VA.
+
+### Rule 1: Prove the person is who they say they are
+
+The Security Rule's technical safeguards include two requirements that work as a pair:
+
+- **Unique user identification ([§164.312(a)(2)(i)](https://www.law.cornell.edu/cfr/text/45/164.312)).** Assign a unique name or number to identify and track each user's identity.
+- **Person or entity authentication (§164.312(d)).** Implement procedures to verify that a person or entity seeking access to electronic PHI is the one claimed.
+
+Think of it like a bank. A teller may ask for ID because the system depends on knowing who is standing at the window. A unique user name tells the system which account is being used. Authentication (a password, a code sent to your phone, a fingerprint) is how the system checks the claimed identity.
+
+A password proves that someone knows a secret. It doesn't necessarily prove who is sitting at the keyboard. That gap is exactly what the cases below fall into.
+
+### Rule 2: Only the right people, with the right access, for as long as they should have it
+
+The second requirement is workforce security ([§164.308(a)(3)](https://www.law.cornell.edu/cfr/text/45/164.308)). A practice must have policies to ensure appropriate workforce access to ePHI and prevent unauthorized access. The rule lists three addressable implementation specifications, which must be assessed and implemented as reasonable and appropriate, or addressed with documented alternatives as applicable:
+
+- Authorization and supervision.
+- Workforce clearance.
+- Termination procedures.
+
+The word to notice is clearance. A practice doesn't clear a position alone. It authorizes people. When you were hired, someone made a decision about you: your background, your training, your role, and the access that fits it. That decision isn't transferable. If you hand your work to a friend, a cousin, or a second contractor without authorization, nobody has made that decision about them, no matter how skilled or well-meaning they are.
+
+Together, the two rules say the same thing from two directions. The practice must verify who is seeking access (authentication), and it must have decided that this person belongs there (workforce security).
+
+## When Two People Share One Job
+
+The industry has a name for what the Virginia manager suspected: unauthorized job sharing. It means one person is hired for a role, and then someone else quietly does some or all of the work under the first person's credentials. The practice believes it has one employee. It may actually have two, and has vetted only one of them. This is different from an approved job-sharing or coverage arrangement with individual authorized access.
+
+### Case 1: Sentara Health (Virginia, 2025)
+
+Sentara's [patient notice](https://shc-p-001.sitecorecontenthub.cloud/api/public/content/f51be075bfb442b785e8eeddef467ea8?v=c7060705) described activity consistent with unauthorized job sharing. After the manager questioned the employee's identity, Sentara revoked access, engaged forensic investigators and contacted federal law enforcement.
+
+Three things about this case are worth pausing on.
+
+**The activity looked normal.** Investigators found activity consistent with assigned duties, but couldn't confirm who performed them. Sentara notified affected patients beginning March 28, 2025, and offered identity protection.
+
+**It wasn't a conventional hack.** The concern was possible use of an existing account by someone who had no authorization.
+
+**The company couldn't answer a basic question.** Which human being touched which record? When the answer is "we're not sure," the organization has a serious security problem, whatever the intentions were.
+
+### Case 2: TapestryHealth (Connecticut, 2024–2025)
+
+TapestryHealth provides care management services in post-acute facilities. Its [December 2025 breach notice](https://oag.ca.gov/system/files/Tapestry%20-%20Individual%20Notice%20Letter%20-%20CA.pdf) describes a similar pattern. The company suspected a contracted worker had permitted an unidentified outsider to perform duties and potentially see patient data between November 2024 and November 2025. The worker was terminated.
+
+Two details matter for how you think about this. First, TapestryHealth reported no known misuse at the time of its notice. The risk was that patient information may have reached an unauthorized person. Second, the employee was the one who lost their job.
+
+### What these cases have in common
+
+We don't know the workers' motivations. But imagine someone thinking about workload, income, or helping someone out. That's the point of the lesson. Unauthorized job sharing may feel like being resourceful. Good intentions don't authorize access.
+
+An impermissible use or disclosure of PHI is generally presumed to be a breach unless an exception applies or a documented risk assessment demonstrates a low probability of compromise. The organization determines notification obligations under [45 CFR §§164.400–414](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html). As a VA, report suspected incidents promptly; do not decide on your own that no harm means no breach.
+
+## The Chain of Trust
+
+Job sharing is the sneaky version of a problem that also has a legitimate, paperwork-heavy version: work that is properly passed down the line. Healthcare runs on outsourcing, and HIPAA has a framework for it. Understanding that framework is what lets you tell the difference between an approved arrangement and a privacy violation.
+
+### Three links
+
+- **Covered entity.** A healthcare provider that conducts covered electronic transactions, a health plan, or a healthcare clearinghouse. In this example, your client is a covered medical practice.
+- **Business associate (BA).** A person or organization outside the covered entity's workforce that performs certain functions or services involving PHI on its behalf. A staffing company may be a business associate, depending on how the arrangement is structured. Billing companies, IT providers, and transcription services are other common examples.
+- **Subcontractor.** Someone a business associate brings in to help with that work. Depending on how the arrangement is structured, you may be a subcontractor. A subcontractor outside the workforce that handles PHI on behalf of a business associate is also a business associate.
+
+<TrustChain />
+
+The covered entity and its business associate generally need a business associate agreement (BAA). A business associate must also obtain appropriate written assurances from a downstream business associate. Workforce members under the direct control of a covered entity or business associate, whether paid or unpaid, do not individually need BAAs simply because they access PHI. They still need appropriate authorization, training and supervision.
+
+### Why the chain matters
+
+The practice can't personally supervise everyone who touches its data. Instead, it relies on a chain of promises. Each business associate link commits to safeguarding the information and imposing applicable requirements on downstream business associates.
+
+Two consequences follow.
+
+**Business associates are directly responsible.** Under the HITECH changes to HIPAA, a business associate isn't just a party to a contract. It can be held directly liable for violations of applicable HIPAA requirements. A staffing company or a subcontractor can't point at the practice and say "that's their problem."
+
+**An unauthorized handoff breaks the chain.** If you pass patient work to someone without approval, that person may have no authorization or required agreement covering their access. The difference between a lawful arrangement and unauthorized job sharing isn't the skill of the person doing the work. It's whether the handoff was properly approved and safeguarded, with the required agreements in place.
+
+## What a Broken Chain Can Look Like: ProMD Solutions
+
+The Sentara and Tapestry cases involved suspected unauthorized delegation by workers. This one illustrates a different risk: allegations of fraud involving a healthcare billing company. It is a fraud prosecution, not a HIPAA enforcement action. The charges are allegations, and the defendant is presumed innocent unless proven guilty.
+
+In June 2025, the Department of Justice [announced charges](https://www.justice.gov/usao-az/pr/district-arizona-charges-7-defendants-part-national-health-care-fraud-takedown) against Farrukh Jarar Ali in connection with ProMD Solutions. Prosecutors alleged a roughly $650 million scheme involving Arizona Medicaid claims from substance abuse treatment clinics, with approximately $564 million paid. The allegations included billing for care that was not legitimately provided to vulnerable patients.
+
+### Why it belongs in a HIPAA course
+
+Patient identities can be valuable in healthcare fraud. A name, a date of birth, and an insurance ID can help someone submit a fraudulent claim. That's why practices care so much about who has access to those details, and why they insist on contracts and controls for parties handling their information.
+
+The public charging announcement does not establish that a BAA was violated or how many patients' records were involved. The lesson is about the importance of accountability in outsourcing, not a finding of HIPAA liability. The announcement describes the allegations as of June 2025; we do not assert a current custody status or case outcome.
+
+## What This Means for You
+
+As a VA working remotely for a medical practice, you sit exactly where these risks meet. Nobody can see you at your desk. The practice relies on your login, your honesty, and your word. Here is how to protect the patients, the practice, and your own career.
+
+### Do these every time
+
+- **Never share your login, ever.** Not with a coworker, a relative, a friend, or a supervisor who asks "just this once."
+- **Never let someone else work while you're logged in.** Lock your screen when you step away. Use a private workspace where unauthorized people cannot see patient information.
+- **Never hand off your work without approval.** If you're overloaded, tell your supervisor. Any substitute must be appropriately authorized and onboarded first, with individual access, training and required agreements in place.
+- **Don't assume a friend with the same skills is allowed.** Skill isn't the standard. Authorization is.
+- **Use the safeguards your client gives you.** Multi-factor authentication helps verify access; VPNs protect network connections, and approved devices can help secure the workspace. Don't look for ways around them.
+- **Be honest about who's doing the work.** Cooperate with approved identity verification procedures. HIPAA requires authentication procedures, but it does not specifically require video calls or cameras.
+
+### If something goes wrong
+
+Tell your supervisor right away. If someone else used your account, if you lost a device, or if you opened something you shouldn't have, speak up. Practices have deadlines for investigating and reporting breaches, and the sooner they know, the more options they have. Reporting a mistake quickly is almost always better than hiding it.
+
+### The honest bottom line
+
+Whatever the reason for a proposed handoff, the rule has to be simple: you are the only person who works under your name. If a plan involves anyone else touching patient data, the answer is "ask first."
+
+## Must Know
+
+1. Every user gets a unique identifier so the system can identify and track that user's activity.
+2. Authentication verifies the claimed identity of a person or entity seeking access.
+3. Workforce security ensures appropriate access and prevents unauthorized access.
+4. Unauthorized job sharing violates privacy when it exposes PHI to someone not authorized to receive it; report it for breach assessment.
+5. Business associates, including qualifying subcontractors, can be directly liable for applicable HIPAA violations.
+6. Written agreements are generally required between covered entities and business associates, and between business associates and downstream business associates.
+7. Skill and good intent don't substitute for authorization.
+8. You are the only person who works under your name. If anyone else will touch patient data, ask first.
+9. Report problems quickly.
+10. Allegations aren't findings.
+
+## Practice Questions
+
+Try each question before opening the answer.
+
+### Question 1
+
+What is the main purpose of assigning each user a unique user ID?
+
+- A. To make passwords easier to remember
+- B. To identify and track individual users
+- C. To let team members share accounts
+- D. To reduce the number of accounts
+
+<details><summary>Show answer</summary><p>B. Unique user identification helps the practice track individual activity. Shared logins undermine accountability.</p></details>
+
+### Question 2
+
+Which statement best describes person or entity authentication?
+
+- A. Verifying the claimed identity of a person or entity seeking access
+- B. Checking password length
+- C. Encrypting data in transit
+- D. Logging out at the end of the day
+
+<details><summary>Show answer</summary><p>A. Authentication verifies the claimed identity of the person or entity seeking access.</p></details>
+
+### Question 3
+
+Under workforce security, what is the practice approving?
+
+- A. A job title anyone may use
+- B. A specific person's appropriate access
+- C. A shared team account
+- D. A device regardless of who uses it
+
+<details><summary>Show answer</summary><p>B. Authorization does not pass to a friend, relative or colleague.</p></details>
+
+### Question 4
+
+Which is an example of unauthorized job sharing?
+
+- A. Two authorized workers collaborate on an assigned task
+- B. A cousin completes work under the VA's credentials without approval
+- C. A practice hires a second VA with their own access
+- D. An approved colleague covers tasks with their own login
+
+<details><summary>Show answer</summary><p>B. Someone else performs the work under the VA's name and access without authorization.</p></details>
+
+### Question 5
+
+A VA lets a friend use her login for an afternoon. The friend doesn't copy or share anything. Has a privacy violation occurred if the friend views PHI?
+
+- A. No, nothing was copied
+- B. No, the friend has experience
+- C. Yes, PHI was made available to an unauthorized person
+- D. Only if the friend later misuses it
+
+<details><summary>Show answer</summary><p>C. Unauthorized access is itself a privacy violation. Report the incident for breach assessment.</p></details>
+
+### Question 6
+
+In the Sentara case, activity looked like ordinary work. Why was it still a problem?
+
+- A. Records were deleted
+- B. The practice couldn't confirm who was doing the work
+- C. The employee worked too many hours
+- D. Records were on paper
+
+<details><summary>Show answer</summary><p>B. The concern was the identity of the person behind the login.</p></details>
+
+### Question 7
+
+A covered medical practice contracts with an independent staffing company to handle patient scheduling involving PHI on its behalf. The company is not part of its workforce. What is it most likely to be?
+
+- A. A covered entity
+- B. A business associate
+- C. A patient representative
+- D. A clearinghouse
+
+<details><summary>Show answer</summary><p>B. A company performing these functions involving PHI outside the covered entity's workforce generally qualifies as a business associate.</p></details>
+
+### Question 8
+
+A business associate brings in an independent downstream business associate to handle ePHI. What is required?
+
+- A. Nothing
+- B. Verbal assurances alone
+- C. Appropriate written satisfactory assurances
+- D. Patient approval in every case
+
+<details><summary>Show answer</summary><p>C. Sections 164.308(b) and 164.314 address the required written arrangements.</p></details>
+
+### Question 9
+
+Which statement about ProMD Solutions is most accurate?
+
+- A. A court found a HIPAA violation
+- B. The 2025 indictment alleges healthcare fraud
+- C. All outsourcing is illegal
+- D. HHS imposed a BAA penalty
+
+<details><summary>Show answer</summary><p>B. The charging announcement concerns allegations of fraud, not an established HIPAA enforcement finding.</p></details>
+
+### Question 10
+
+Your client asks you to participate in an approved identity verification video call. What is the best response?
+
+- A. Refuse all verification
+- B. Ask a friend to appear instead
+- C. Cooperate with the approved verification process
+- D. Share your password instead
+
+<details><summary>Show answer</summary><p>C. Cooperate with legitimate verification. HIPAA does not mandate a specific camera procedure.</p></details>
+
+## Keep Reading
+
+- [45 CFR §164.312 — Technical safeguards](https://www.law.cornell.edu/cfr/text/45/164.312)
+- [45 CFR §164.308 — Administrative safeguards](https://www.law.cornell.edu/cfr/text/45/164.308)
+- [45 CFR §164.314 — Organizational requirements](https://www.law.cornell.edu/cfr/text/45/164.314)
+- [HHS — Business associates](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html)
+- [HHS — Breach notification](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html)
+- [Sentara — Lab privacy incident notice](https://shc-p-001.sitecorecontenthub.cloud/api/public/content/f51be075bfb442b785e8eeddef467ea8?v=c7060705)
+- [TapestryHealth — Patient notice](https://oag.ca.gov/system/files/Tapestry%20-%20Individual%20Notice%20Letter%20-%20CA.pdf)
+- [DOJ — Arizona health care fraud charges, June 2025](https://www.justice.gov/usao-az/pr/district-arizona-charges-7-defendants-part-national-health-care-fraud-takedown)
+
+## What's Next
+
+In the next lesson we'll move from who has access to how data travels: email, text messages, shared drives, and the everyday channels where PHI most often goes astray.
