@@ -27,3 +27,24 @@ academy-reader [hidden]{display:none!important}
 .reader-tools button:disabled{opacity:.4;cursor:default}
 @media(max-width:700px){.reader-content.reading{padding:26px 20px;line-height:1.65}.reader-top>span:nth-child(2){display:none}.chapter-nav{flex-direction:column;gap:8px}}
 @media print{.reader-tools,.reader-top,.chapter-nav{display:none!important}.reader-paper{border:0;box-shadow:none}}
+
+.title-page,.book-contents{max-width:760px;margin:auto;background:#fffefa;color:#2d2925;border:1px solid #e5dfd5;border-radius:5px;box-shadow:0 6px 24px #2e241509;font-family:Georgia,'Times New Roman',serif}
+.title-page{text-align:center;padding:clamp(40px,9vw,96px) 24px;min-height:580px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.imprint{font:600 .72rem system-ui,sans-serif;letter-spacing:.2em;color:#71604d}
+.title-rule{height:1px;width:68px;background:#bda98d;margin:22px auto}
+.edition{font-style:italic;color:#71604d;margin:6px 0}
+.title-page h1{font-size:clamp(3rem,9vw,5.4rem);font-weight:500;letter-spacing:-.05em;line-height:1.06;margin:14px 0}
+.book-subtitle{font-size:clamp(1.2rem,4vw,1.8rem);margin:8px 0}
+.book-tagline{font-style:italic;color:#71604d;margin:12px 0}
+.book-ornament{color:#9b815b;margin:30px 0 12px}
+.book-byline{font-size:.95rem;color:#71604d}
+.book-entry{display:inline-block;font-family:system-ui,sans-serif;font-weight:600;font-size:.9rem;margin:22px 0 4px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}
+.book-edition{font:.75rem system-ui,sans-serif;color:#71604d}
+.book-contents{padding:clamp(24px,6vw,58px)}
+.book-contents h1{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:500;margin:10px 0 30px}
+.book-contents ol{padding:0;list-style:none;margin:0}
+.book-contents li a{display:flex;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid #e5dfd5;text-decoration:none;color:#2d2925;font-size:clamp(1.1rem,3vw,1.35rem)}
+.book-contents li a:hover{color:#6248a0}
+.toc-number{font-size:.85em;color:#8b7862;font-variant-numeric:tabular-nums}
+.toc-arrow{margin-left:auto;color:#8b7862}
+.back-cover{display:inline-block;font: .85rem system-ui,sans-serif;margin-bottom:28px}
