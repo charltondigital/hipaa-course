@@ -9,7 +9,7 @@ const previous=lessons[index-1];
 ---
 <Base title={lesson.title} description={lesson.description}>
 <academy-reader data-chapter={lesson.slug}>
-<div class="reader-top"><a href="/courses/hipaa/">← Contents</a><span>HIPAA Without Borders</span><span>Chapter {index+1} of {lessons.length}</span></div>
+<div class="reader-top"><a href="/courses/hipaa/">← Contents</a><span>HIPAA Across Borders</span><span>Chapter {index+1} of {lessons.length}</span></div>
 <nav aria-label="Quick chapter navigation" style="display:flex;justify-content:space-between;flex-direction:row;flex-wrap:wrap;gap:12px;padding-top:12px;font-size:.85rem">{previous?<a href={'/courses/hipaa/'+previous.slug+'/'}>← Previous chapter</a>:<span/>}{next?<a href={'/courses/hipaa/'+next.slug+'/'}>Next chapter →</a>:<a href="/courses/hipaa/">Return to contents →</a>}</nav>
 <div class="reader-tools" hidden>
 <div role="group" aria-label="Text size"><button type="button" data-size="-1" aria-label="Decrease text size">A−</button><button type="button" data-size="1" aria-label="Increase text size">A+</button></div>
@@ -17,7 +17,7 @@ const previous=lessons[index-1];
 <div class="reader-paper">
 <div class="reader-viewport">
 <article class="reading reader-content">
-<div class="chapter-opening"><p class="eyebrow">HIPAA Without Borders</p><p class="chapter-number">Chapter {index+1}</p><h1>{lesson.title}</h1><div class="chapter-ornament" aria-hidden="true">◆</div></div>
+<div class="chapter-opening"><p class="eyebrow">HIPAA Across Borders</p><p class="chapter-number">Chapter {index+1}</p><h1>{lesson.title}</h1><div class="chapter-ornament" aria-hidden="true">◆</div></div>
 <Content/>
 </article>
 </div>
