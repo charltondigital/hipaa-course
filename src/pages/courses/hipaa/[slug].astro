@@ -1,0 +1,9 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { lessons } from '../../../lib/lessons';
+export function getStaticPaths(){return lessons.map((lesson,i)=>({params:{slug:lesson.slug},props:{lesson,index:i}}));}
+const {lesson,index}=Astro.props;
+const Content=lesson.Content;
+const next=lessons[index+1];
+---
+<Base title={lesson.title} description={lesson.description}><article class="reading"><a href="/courses/hipaa/">← HIPAA for Virtual Assistants</a><p class="eyebrow">The HIPAA Files · Case {String(index+1).padStart(3,'0')}</p><h1>{lesson.title}</h1><Content/><hr/><p>{next?<a class="button" href={'/courses/hipaa/'+next.slug+'/'}>Next case: {next.title}</a>:<a href="/courses/hipaa/">Return to course</a>}</p></article></Base>

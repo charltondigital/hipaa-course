@@ -1,0 +1,5 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { lessons } from '../../../lib/lessons';
+---
+<Base title="HIPAA for Virtual Assistants"><p class="eyebrow">Free course · In development</p><h1>HIPAA for Virtual Assistants</h1><p class="lead">Real cases. Real consequences. Learn the American healthcare privacy and security rules through the events that put them to the test.</p><section class="panel"><h2 style="margin-top:0">The case files</h2>{lessons.map((lesson,i)=><a class="lesson-link" href={'/courses/hipaa/'+lesson.slug+'/'}>Case {String(i+1).padStart(2,'0')} · {lesson.title}</a>)}</section><h2>Demonstrate your knowledge</h2><p>Free learning is separate from our planned $25, 20-minute live competency examination. A credential will be issued only after a successful supervised assessment. Examinations are not open for booking yet.</p></Base>

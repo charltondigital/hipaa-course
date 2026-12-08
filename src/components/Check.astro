@@ -1,0 +1,16 @@
+---
+const {question,options,correct,feedback}=Astro.props;
+---
+<knowledge-check class="check" data-correct={correct} data-feedback={feedback}><fieldset><legend>{question}</legend>{options.map((option:string,i:number)=><button type="button" data-option={i} aria-pressed="false">{option}</button>)}</fieldset><output aria-live="polite"></output><noscript><p>Enable JavaScript for interactive feedback. {feedback}</p></noscript></knowledge-check>
+<script>
+class KnowledgeCheck extends HTMLElement {
+ connectedCallback(){
+  const output=this.querySelector('output');
+  this.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+   this.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   if(output) output.textContent=(button.dataset.option===this.dataset.correct?'Correct. ':'Not quite. ')+this.dataset.feedback;
+  }));
+ }
+}
+if(!customElements.get('knowledge-check'))customElements.define('knowledge-check',KnowledgeCheck);
+</script><style>knowledge-check{display:block}</style>

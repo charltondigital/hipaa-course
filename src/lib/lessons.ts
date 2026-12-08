@@ -1,0 +1,2 @@
+const modules = import.meta.glob('../content/hipaa/*.mdx', { eager: true }) as Record<string, {frontmatter:{title:string;order:number;description:string},default:any}>;
+export const lessons = Object.entries(modules).map(([path,mod])=>({slug:path.split('/').pop()!.replace(/\.mdx$/,''),...mod.frontmatter,Content:mod.default})).sort((a,b)=>a.order-b.order);
