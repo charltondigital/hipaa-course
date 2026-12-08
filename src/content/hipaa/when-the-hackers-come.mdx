@@ -1,0 +1,300 @@
+---
+title: When the Hackers Come
+order: 4
+description: "Ransomware, phishing, stolen credentials and daily cybersecurity defenses for remote healthcare workers."
+---
+
+## One Login, 192 Million People
+
+On February 12, 2024, someone logged in to a remote-access portal at Change Healthcare. They used compromised credentials. According to the testimony of UnitedHealth Group's CEO, the portal had no multi-factor authentication. Nothing asked for a second factor to help distinguish the employee from a thief.
+
+Nine days later, on February 21, the attackers deployed ransomware.
+
+The results were enormous. Change Healthcare processes a substantial share of US medical claims, so when it went down, pharmacies and practices across the country struggled to get paid or fill prescriptions. UnitedHealth's CEO confirmed paying a $22 million ransom. Paying did not guarantee the stolen information was safe. In July 2025, Change Healthcare reported to HHS that approximately **192.7 million people** had been affected.
+
+Here is why this belongs in a course for VAs. You also log in to remote systems all day. Your practice's EHR, its billing portal, its email, and its shared drive are all doors. Your choices about passwords, verification codes and links can help protect those doors, alongside the safeguards your organization provides.
+
+In Lesson 2 the threat was a person who looked where they shouldn't. In Lesson 3 it was a person who wasn't who they claimed to be. This lesson is about the person who isn't in the building at all, and the small habits that help keep them out.
+
+By the end of this lesson you will be able to:
+
+- Explain what ransomware is and why HIPAA treats an attack encrypting unsecured ePHI as a presumed breach, not just an IT problem.
+- Describe two common routes into healthcare systems: phishing and stolen credentials.
+- Name the daily habits that protect patient data when you work remotely.
+- Say what to do, and how fast, if you think you clicked something you shouldn't have.
+
+## What Ransomware Is, and How It Gets In
+
+Ransomware is malicious software that can lock up a victim's data, often by encrypting it. The attacker demands payment, usually in cryptocurrency, in exchange for restoring access. A practice that can't open its schedules, charts, or billing files may struggle to treat patients or get paid, so the pressure to pay is intense.
+
+Many modern attacks have a second step. Criminals may copy the data out and threaten to publish it even if the victim restores from backups. That is why a ransomware attack is both a security problem (the systems stop working) and a privacy problem (the patient information may be in a stranger's hands).
+
+### The door is often open from the inside
+
+The movie version of hacking is a stranger typing furiously to crack a system. In healthcare, some real entry points are far more ordinary.
+
+1. **Phishing.** An email, text, or phone call that looks legitimate and tricks someone into clicking a link, opening a file, or typing a password into a fake page. In the Anthem breach, which affected nearly 79 million people, investigators identified phishing directed at an Anthem subsidiary.
+2. **Stolen or reused credentials.** User names and passwords leak from other breaches and are bought and sold online. If you use the same password for your work portal and a shopping site, a breach at the shopping site can put your client at risk. Change Healthcare illustrates the danger of compromised credentials.
+3. **No second lock.** Multi-factor authentication (MFA) requires evidence from more than one authentication factor, such as a password and an approved device. With MFA, a stolen password alone generally isn't enough to get in. MFA reduces risk but can itself be targeted.
+
+Notice what these three have in common. Ordinary employees can help reduce the risks, although organizations must implement and maintain effective security controls too. That is why this lesson is in a course for VAs, and not only for IT departments.
+
+## Two Cases From a Decade Earlier
+
+### Anthem (discovered 2015)
+
+Anthem's breach was, when it was disclosed, the largest reported US health data breach by the number of people exposed, at almost 79 million. HHS identified spear-phishing emails sent to an Anthem subsidiary in 2014, with at least one employee responding to a malicious message. The intrusion went undetected for months. It was reportedly spotted after an employee noticed suspicious use of his credentials.
+
+The consequences came in layers:
+
+- A $16 million settlement with OCR in 2018, which was a record at the time, and a corrective action plan. The settlement resolved potential violations without an admission of liability.
+- A $115 million class action settlement with affected customers.
+- A federal indictment against two alleged members of a hacking group based in China, unsealed years later.
+
+### Premera Blue Cross (announced 2015)
+
+Premera, a major health plan in the Pacific Northwest, had a similar story. HHS reported that attackers gained access through an email phishing campaign in May 2014. The intrusion remained undetected until January 2015, exposing information on more than 10.4 million people. Premera agreed to pay $6.85 million to OCR in 2020 and implement a corrective action plan.
+
+### The pattern
+
+These two breaches came roughly a decade before Change Healthcare, with different attackers and different tools. But look at how each began: something as ordinary as an email or a compromised password. And look at how long it took to notice.
+
+The lesson for you is not "these companies were careless." It's that even large organizations with security teams can suffer enormous damage from familiar threats. A remote VA working alone has an important role in recognizing and reporting them.
+
+## What HIPAA Expects When Ransomware Hits
+
+### A ransomware attack can trigger a breach response
+
+You might think that if criminals only locked the data and didn't steal it, no one's privacy was harmed. OCR's ransomware guidance explains that encrypting ePHI can constitute unauthorized acquisition or disclosure because the attacker takes control of it. A breach of unsecured PHI is presumed unless an applicable exception applies or the organization demonstrates a low probability of compromise through a documented risk assessment.
+
+The assessment considers the information involved, the unauthorized person, whether information was actually acquired or viewed, and how much the risk was mitigated. Encryption that meets HHS guidance may render PHI secured, but the organization must consider whether the attacker obtained the decrypted data or keys. Security incident response is still necessary.
+
+Under the [Breach Notification Rule](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html) (45 CFR §§164.400–414), the covered entity must provide required notifications for breaches of unsecured PHI:
+
+| Who must be notified | When |
+| --- | --- |
+| Affected individuals | Without unreasonable delay and no later than 60 calendar days after discovery |
+| HHS, for 500 or more affected individuals | Without unreasonable delay and no later than 60 days after discovery |
+| HHS, for fewer than 500 individuals | No later than 60 days after the end of the calendar year of discovery |
+| Prominent media, if more than 500 residents of a state or jurisdiction are affected | Without unreasonable delay and no later than 60 days after discovery |
+
+A business associate must notify its covered entity without unreasonable delay and no later than 60 days after discovery; contracts may require much faster reporting. A qualifying law enforcement delay can affect notification timing. Breaches affecting 500 or more people are listed on the HHS breach portal.
+
+This is the reason "tell your supervisor immediately" is more than good manners. Discovery can include when an incident should reasonably have been known. The organization needs to know about suspected incidents quickly so it can investigate and meet its obligations.
+
+### OCR is enforcing the basics
+
+OCR's Risk Analysis Initiative began in October 2024. A risk analysis is the Security Rule requirement to assess risks and vulnerabilities to the confidentiality, integrity and availability of ePHI ([45 CFR §164.308(a)(1)](https://www.law.cornell.edu/cfr/text/45/164.308)). Risk management is the companion requirement to address those risks.
+
+It's not exciting, but OCR keeps finding that organizations missed these basics.
+
+Two details from enforcement cases matter for you:
+
+- Business associates face enforcement too. Comstar and MMG Fusion are examples of vendors that have reached OCR settlements. This follows from Lesson 3: a business associate in the chain carries its own responsibility.
+- Investigations can take years. Correcting weaknesses after an incident is important, but does not erase any prior violations.
+
+OCR's guidance also points to ordinary protections: access controls, staff security awareness and training, and contingency planning including backups. Backups should be protected against attackers who try to encrypt or delete them.
+
+## Your Daily Defenses as a Remote VA
+
+You won't configure the practice's firewall. What you do control is a short list of habits that can help prevent or limit incidents.
+
+### Protect the login
+
+- **Use a different password for every work account.** Reuse is how a breach at one site can become a breach at your client. An approved password manager makes this realistic.
+- **Use multi-factor authentication wherever your organization provides it.** Phishing-resistant methods, such as approved security keys or passkeys, are preferable when available.
+- **Never approve a sign-in prompt you didn't start.** If your phone asks "Is this you?" and you weren't logging in, the answer is no, and your supervisor needs to know.
+- **Never share your login.** That was Lesson 3, and it applies here too.
+
+### Slow down on messages
+
+Phishing works because it creates urgency. Take your time, and if someone contacts you claiming to be a vendor, verify who they are through a different, trusted channel. Here's how that looks in daily work:
+
+| What you see | What to do |
+| --- | --- |
+| An email says your EHR session has expired and you must log in again using a link | Don't click it. Go to the system using your saved, trusted bookmark. |
+| A caller says they're from IT or the vendor and asks for your password or sign-in code | Don't provide it. End the call and call back using an approved number. |
+| An unexpected invoice or patient referral attachment arrives from an address you don't recognize | Don't open it until verified. Report it through your approved channel. |
+| A message appears to be from your boss but asks for something unusual, such as records sent to a new address | Confirm independently before doing anything. |
+| A pop-up tells you your computer is infected and to call a number or download a fix | Don't interact with it, call the number or download anything. Contact your supervisor or IT. |
+
+### Protect the device and the workspace
+
+- Use only the devices and software your client approves. Don't install free tools on a work machine or plug in unknown USB drives.
+- Keep systems updated as directed by IT and lock your screen whenever you step away.
+- Don't send patient information to personal email, messaging apps, or cloud storage, even to finish something at home. Each copy is another place for data to leak.
+- Avoid public Wi-Fi for patient work. Follow your client's approved connectivity and remote-access requirements, including VPN use where required.
+
+None of this is difficult. The challenge is doing it every time, including at 4:45 on a Friday when you're tired and an email says it's urgent.
+
+These are recommended working habits, not a claim that HIPAA specifically mandates each technology or configuration.
+
+## If You Think You Clicked Something
+
+Sooner or later someone on your team may click a bad link. It happens to security professionals. What can separate a small incident from a front-page one is how fast the practice finds out.
+
+OCR's fact sheet explains that workforce members may notice early signs of an attack. That's you. A VA who speaks up in the first few minutes can help the organization contain an incident.
+
+### Warning signs
+
+- Files that won't open, or that have strange new names or extensions
+- A message on screen demanding payment
+- A sign-in prompt or alert you didn't trigger
+- You entered your password on a page that now looks wrong
+- You opened an attachment or link and then something odd happened, or nothing did and you're not sure
+
+### What to do
+
+1. Stop interacting with the suspicious message or system. Don't try to fix it yourself or delete potential evidence.
+2. Follow your client's incident instructions immediately. If you suspect an active infection, isolate the affected device from the network if safe and consistent with those instructions. Don't power it off unless directed.
+3. Tell your supervisor or designated security contact right away, ideally using a separate trusted device. Say what you clicked, when, and on which device. Do not delay reporting while trying to investigate.
+4. Don't respond to the attacker or pay anything. Any ransom decision belongs to the organization's leadership and advisers, never to you.
+5. Write down what happened while you remember it: the time, the message, what you did, and which accounts you were logged in to. Keep the information in an approved secure channel.
+6. If credentials may have been compromised, notify IT immediately so they can secure the accounts. Change passwords from a clean device as directed.
+
+### "I'm embarrassed" is not a reason to wait
+
+The practice may be legally on a clock once it discovers a breach, and the information you give it is how the investigation starts. Hiding a click can turn a fixable mistake into something much worse. Reporting quickly helps protect patients and the organization.
+
+## Must Know
+
+1. Ransomware can lock data and demand payment. Attackers may also steal information.
+2. A ransomware incident encrypting unsecured ePHI is generally presumed a breach unless the organization establishes an applicable exception or low probability of compromise.
+3. Phishing and compromised credentials are common routes into systems.
+4. Change Healthcare: compromised credentials and a portal lacking MFA; approximately 192.7 million people affected as reported in July 2025.
+5. Anthem: phishing and a $16 million OCR settlement.
+6. Use unique passwords and approved MFA.
+7. Never approve unexpected login prompts or provide sign-in codes to unsolicited callers.
+8. Verify unusual requests independently using trusted contact information.
+9. Report suspected incidents immediately and follow approved instructions.
+10. Business associates can also face HIPAA enforcement.
+
+## Practice Questions
+
+Try each question before opening the answer.
+
+### Question 1
+
+Which statement best describes ransomware?
+
+- A. Software that secretly deletes passwords
+- B. Malicious software that locks data or systems and demands payment
+- C. An email requesting insurance information
+- D. A fake bank website
+
+<details><summary>Show answer</summary><p>B. Ransomware can deny access to data or systems and demand payment, often with additional threats to disclose stolen data.</p></details>
+
+### Question 2
+
+Under OCR guidance, what is the default assumption when ransomware encrypts unsecured ePHI?
+
+- A. Not a breach because data was only locked
+- B. A breach is presumed unless the applicable exception or low probability of compromise is established
+- C. A breach only if a ransom is paid
+- D. A breach only if more than 500 people are affected
+
+<details><summary>Show answer</summary><p>B. Unauthorized control of ePHI can trigger the breach presumption. The organization must assess the facts.</p></details>
+
+### Question 3
+
+According to UnitedHealth's CEO, how did attackers first gain access to Change Healthcare?
+
+- A. An identified software flaw
+- B. Compromised credentials on a portal without MFA
+- C. Bribing an employee
+- D. Guessing an email password
+
+<details><summary>Show answer</summary><p>B. The reported initial access involved compromised credentials and a portal lacking MFA.</p></details>
+
+### Question 4
+
+Which method did investigators identify in the Anthem breach?
+
+- A. A stolen laptop
+- B. Phishing targeting an Anthem subsidiary
+- C. A patient sharing a password
+- D. A misdirected fax
+
+<details><summary>Show answer</summary><p>B. HHS identified spear phishing as the route into Anthem's systems.</p></details>
+
+### Question 5
+
+What does MFA add to a login?
+
+- A. A longer password
+- B. Authentication using more than one factor
+- C. Automatic encryption of every file
+- D. A record of every site you visit
+
+<details><summary>Show answer</summary><p>B. MFA requires distinct authentication factors, reducing the risk from a stolen password.</p></details>
+
+### Question 6
+
+Your phone shows a sign-in approval request you didn't initiate. What should you do?
+
+- A. Approve it
+- B. Ignore it and keep working
+- C. Deny it and tell your supervisor
+- D. Approve it, then change your password
+
+<details><summary>Show answer</summary><p>C. An unexpected prompt may indicate an unauthorized attempt. Deny and report it.</p></details>
+
+### Question 7
+
+A caller claiming to be your IT vendor asks for your verification code. What should you do?
+
+- A. Read the code
+- B. Read half the code
+- C. End the call and verify using an approved contact number
+- D. Ask the caller to email you
+
+<details><summary>Show answer</summary><p>C. Never give an unsolicited caller your sign-in code. Verify independently.</p></details>
+
+### Question 8
+
+Why is using the same password for a billing portal and a shopping account dangerous?
+
+- A. Passwords must change monthly
+- B. A leaked password may be tried against the billing portal
+- C. Shopping sites aren't covered by HIPAA
+- D. It is safe if the password is long
+
+<details><summary>Show answer</summary><p>B. Unique passwords help prevent a breach at one service from compromising another.</p></details>
+
+### Question 9
+
+You entered your password on a suspicious page. What should you do first?
+
+- A. Wait a day
+- B. Delete the email and say nothing
+- C. Report immediately and follow incident instructions
+- D. Reply to the sender
+
+<details><summary>Show answer</summary><p>C. Stop interacting with the page and contact your supervisor or security contact immediately.</p></details>
+
+### Question 10
+
+Which statement about OCR enforcement is accurate?
+
+- A. Only hospitals face penalties
+- B. OCR has settled cases with business associates
+- C. OCR only investigates paid ransoms
+- D. OCR only investigates the last year
+
+<details><summary>Show answer</summary><p>B. Business associates can face direct enforcement for applicable HIPAA requirements.</p></details>
+
+## Keep Reading
+
+- [HHS: Ransomware and HIPAA](https://www.hhs.gov/hipaa/for-professionals/security/guidance/cybersecurity/ransomware-fact-sheet/index.html)
+- [HHS: Change Healthcare incident FAQ](https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html)
+- [Congressional hearing: Hacking America's Health Care](https://www.govinfo.gov/content/pkg/CHRG-118shrg63595/html/CHRG-118shrg63595.htm)
+- [House Energy and Commerce: What we learned from the Change Healthcare attack](https://energycommerce.house.gov/posts/what-we-learned-change-healthcare-cyber-attack)
+- [HHS: Anthem enforcement summary](https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/2018enforcement/index.html)
+- [HHS: Premera resolution](https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/premera/index.html)
+- [HHS: Breach Notification Rule](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html)
+- [HHS: Breach reporting](https://www.hhs.gov/hipaa/for-professionals/breach-notification/breach-reporting/index.html)
+- [HHS: HIPAA resolution agreements](https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/index.html)
+
+## What's Next
+
+The next lesson moves from attacks to the everyday channels where PHI most often leaks by accident: email, text messages, shared drives, and personal devices.
