@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { lessons } from '../../../lib/lessons';
+const last=lessons[lessons.length-1];
+---
+<Base title="About the Author — HIPAA Across Borders">
+<section class="book-contents reading">
+<a class="back-cover" href={'/courses/hipaa/'+last.slug+'/'}>← Putting It All Together</a>
+<p class="imprint">HIPAA ACROSS BORDERS</p>
+<h1>About the Author</h1>
+<p><strong>Aaron Charlton, PhD, MBA</strong>, is a co-founder of Medical BOSS, a healthcare staffing firm that helps American medical practices build remote back-office teams. His work involves supporting the hiring and operations of healthcare virtual assistants who handle scheduling, insurance verification, referrals and other administrative responsibilities.</p>
+<p>He holds a PhD in Marketing from the University of Oregon, an MBA from Arizona State University and a bachelor's degree in History from Brigham Young University. He previously served as an assistant professor at Illinois State University. His academic research has appeared in publications including the <em>Proceedings of the National Academy of Sciences</em>, the <em>Journal of Business Research</em> and <em>Accountability in Research</em>.</p>
+<p>Charlton is also the founder of Charlton Digital, a marketing and technology firm, and a U.S. Army veteran. His background in research, teaching, technology and healthcare staffing informs the case-based approach of this book.</p>
+<p>He is based in Flagstaff, Arizona. Learn more at <a href="https://aaroncharlton.com/">aaroncharlton.com</a>.</p>
+<a class="book-entry" href="/courses/hipaa/">Return to contents →</a>
+</section>
+</Base>
