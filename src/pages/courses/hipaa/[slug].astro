@@ -5,5 +5,59 @@ export function getStaticPaths(){return lessons.map((lesson,i)=>({params:{slug:l
 const {lesson,index}=Astro.props;
 const Content=lesson.Content;
 const next=lessons[index+1];
+const previous=lessons[index-1];
 ---
-<Base title={lesson.title} description={lesson.description}><article class="reading"><a href="/courses/hipaa/">← HIPAA for Virtual Assistants</a><p class="eyebrow">HIPAA for Virtual Assistants · Lesson {index+1}</p><h1>{lesson.title}</h1><Content/><hr/><p>{next?<a class="button" href={'/courses/hipaa/'+next.slug+'/'}>Next lesson: {next.title}</a>:<a href="/courses/hipaa/">Return to course</a>}</p></article></Base>
+<Base title={lesson.title} description={lesson.description}>
+<academy-reader data-chapter={lesson.slug}>
+<div class="reader-top"><a href="/courses/hipaa/">← Contents</a><span>The HIPAA Files</span><span>Chapter {index+1} of {lessons.length}</span></div>
+<div class="reader-tools" hidden>
+<div role="group" aria-label="Reading mode"><button type="button" data-mode="scroll" aria-pressed="true">Scroll</button><button type="button" data-mode="book" aria-pressed="false">Book</button></div>
+<div role="group" aria-label="Text size"><button type="button" data-size="-1" aria-label="Decrease text size">A−</button><button type="button" data-size="1" aria-label="Increase text size">A+</button></div>
+<button type="button" data-paper aria-pressed="false">Sepia</button>
+</div>
+<div class="reader-paper">
+<div class="reader-viewport" tabindex="0" aria-label="Chapter reading area">
+<article class="reading reader-content">
+<div class="chapter-opening"><p class="eyebrow">HIPAA for Virtual Assistants</p><p class="chapter-number">Chapter {index+1}</p><h1>{lesson.title}</h1><div class="chapter-ornament" aria-hidden="true">◆</div></div>
+<Content/>
+</article>
+</div>
+<div class="page-controls" hidden><button type="button" data-prev>← Previous page</button><span data-position aria-live="polite"></span><button type="button" data-next>Next page →</button></div>
+</div>
+<nav class="chapter-nav" aria-label="Chapter navigation">{previous?<a href={'/courses/hipaa/'+previous.slug+'/'}>← {previous.title}</a>:<a href="/courses/hipaa/">← Contents</a>}{next?<a href={'/courses/hipaa/'+next.slug+'/'}>Next: {next.title} →</a>:<a href="/courses/hipaa/">Return to contents →</a>}</nav>
+</academy-reader>
+</Base>
+<script>
+class AcademyReader extends HTMLElement {
+ connectedCallback(){
+ const viewport=this.querySelector<HTMLElement>('.reader-viewport')!;
+ const content=this.querySelector<HTMLElement>('.reader-content')!;
+ const tools=this.querySelector<HTMLElement>('.reader-tools')!;
+ const controls=this.querySelector<HTMLElement>('.page-controls')!;
+ const prev=this.querySelector<HTMLButtonElement>('[data-prev]')!;
+ const next=this.querySelector<HTMLButtonElement>('[data-next]')!;
+ const position=this.querySelector<HTMLElement>('[data-position]')!;
+ const paper=this.querySelector<HTMLButtonElement>('[data-paper]')!;
+ const get=(k:string)=>{try{return localStorage.getItem('academy:'+k)}catch{return null}};
+ const put=(k:string,v:string)=>{try{localStorage.setItem('academy:'+k,v)}catch{}};
+ let mode='scroll',size=Math.max(0,Math.min(4,Number(get('size')??2)||0)),offset=0;
+ const step=()=>viewport.clientWidth;
+ const max=()=>Math.max(0,viewport.scrollWidth-viewport.clientWidth);
+ const update=()=>{const w=step()||1;const count=Math.max(1,Math.ceil((max()+w)/w-0.01));const page=Math.min(count,Math.round(viewport.scrollLeft/w)+1);prev.disabled=viewport.scrollLeft<2;next.disabled=viewport.scrollLeft>=max()-2;position.textContent='Page '+page+' of '+count;};
+ const move=(delta:number)=>{viewport.scrollTo({left:Math.max(0,Math.min(max(),Math.round(viewport.scrollLeft/step())*step()+delta*step())),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
+ const applySize=()=>{this.style.setProperty('--reader-size',[17,18,20,22,24][size]+'px');put('size',String(size));};
+ const applyPaper=(on:boolean)=>{this.classList.toggle('sepia',on);paper.setAttribute('aria-pressed',String(on));put('sepia',String(on));};
+ const setMode=(v:string)=>{mode=v;this.classList.toggle('book-mode',v==='book');controls.hidden=v!=='book';this.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===v)));put('mode',v);requestAnimationFrame(()=>{viewport.scrollLeft=0;update()});};
+ tools.hidden=false;applySize();applyPaper(get('sepia')==='true');setMode(get('mode')==='book'?'book':'scroll');
+ this.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode!)));
+ this.querySelectorAll<HTMLButtonElement>('[data-size]').forEach(b=>b.addEventListener('click',()=>{size=Math.max(0,Math.min(4,size+Number(b.dataset.size)));applySize();requestAnimationFrame(update)}));
+ paper.addEventListener('click',()=>applyPaper(!this.classList.contains('sepia')));
+ prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+ viewport.addEventListener('scroll',update,{passive:true});
+ viewport.addEventListener('keydown',e=>{if(mode!=='book'||e.target!==viewport)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();move(-1)}});
+ content.addEventListener('toggle',()=>requestAnimationFrame(update),true);
+ new ResizeObserver(update).observe(viewport);
+ }
+}
+if(!customElements.get('academy-reader'))customElements.define('academy-reader',AcademyReader);
+</script>
