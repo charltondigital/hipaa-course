@@ -91,3 +91,8 @@ academy-reader{--paper:#fff;--ink:#302a3b}
 body>footer{border-color:var(--academy-line)}
 @media(max-width:550px){body>header .nav nav{font-size:.78rem;gap:7px}.academy-brand img{width:145px}.academy-brand span{font-size:8px}.reader-content.reading{padding-inline:20px}}
 @media print{html{background:white}body>header,body>footer,.cover-actions{display:none}.reader-paper,.book-contents{box-shadow:none;border:0}}
+
+/* Keep side navigation clear of the entire book on smaller screens. */
+@media(min-width:701px) and (max-width:1090px){main.book-shell{padding-inline:60px}}
+@media(max-width:700px){main.book-shell{padding-inline:37px}.book-shell .reader-content.reading{padding-inline:18px}}
+@media print{main.book-shell{padding-inline:0}}
